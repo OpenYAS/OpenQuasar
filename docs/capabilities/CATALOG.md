@@ -19,7 +19,7 @@
 
 События/команды/состояния каждой capability: после восстановления прикладного
 События/команды/состояния каждой capability: после восстановления прикладного
-envelope (OQ-001) — см. [research/OPEN_QUESTIONS.md](../../research/OPEN_QUESTIONS.md).
+envelope (OQ-001) остаётся открытым вопросом.
 
 ## 2. OpenQuasar: capabilities wire v1
 

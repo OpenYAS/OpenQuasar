@@ -1,7 +1,5 @@
 # TASKS.md — актуальный план работ OpenQuasar
 
-Исторические задачи и закрытые фазы этапов 1–14 перенесены в [docs/archive/TASKS_HISTORY.md](docs/archive/TASKS_HISTORY.md).
-
 ## Pre-release Cleanup & Release Preparation
 
 - [x] **Очистка исходников, UI и YASS (`9f3cef2`, `7c768e6`, `5385ab1`, `5b080da`)** — удаление мёртвого кода, унификация `StationStore`, удаление Legacy Web UI с `301` редиректом `/panel/legacy/*` → `/panel/`, очистка YASS SDK и его `docs/audit/`.

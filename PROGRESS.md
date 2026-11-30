@@ -1,7 +1,7 @@
 # PROGRESS.md — актуальный журнал проекта
 
 Актуальный статус разработки на ветке `codex/openquasar-cleanup-optimization`.
-Исторический журнал этапов 1–14 и ранних фаз вынесен в [docs/archive/PROGRESS_HISTORY.md](docs/archive/PROGRESS_HISTORY.md), итоговая сводка релиза — в [CHANGELOG.md](CHANGELOG.md).
+Сводка изменений релиза приведена в [CHANGELOG.md](CHANGELOG.md).
 
 ## 2026-11-30 — финализация выпуска
 

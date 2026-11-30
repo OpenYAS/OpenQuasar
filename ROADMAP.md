@@ -15,7 +15,7 @@
 - [ ] Подтверждение профилей Station 1 и Duo Max, арбитраж Native ALSA на целевом оборудовании и физическая синхронизация Multiroom.
 - [ ] Приёмка Custom AI с настроенным провайдером.
 
-## Research ([открытые вопросы RE](research/OPEN_QUESTIONS.md))
+## Research (открытые вопросы RE)
 
 1. Разрешение vtable parser/serializer в AsioServer/ConnectorChannel →
    прикладной envelope ASIO IPC (OQ-001)

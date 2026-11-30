@@ -8,4 +8,4 @@
 
 Сетевые функции Яндекса и Spotify используют собственные учётные данные. При явном выборе `voice.asr_provider: openquasar-server` требуется URL серверного ASR, остальные локальные службы от этого выбора не зависят. Локальный HTTP SDK запускается флагом `-sdk-gateway`.
 
-Проверки — `TestLocalOnlyConfigWithoutServerFields`, `TestDaemonKeepsLocalSDKWithoutWire`, интеграционный сценарий переподключения и [аппаратная матрица текущего этапа](../audit/STANDALONE_P0_P1_20261121.md).
+Проверки — `TestLocalOnlyConfigWithoutServerFields`, `TestDaemonKeepsLocalSDKWithoutWire`, интеграционный сценарий переподключения. Статус сценариев приведён в [матрице совместимости](../compatibility/CURRENT_STATUS.md).

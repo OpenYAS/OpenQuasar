@@ -47,9 +47,9 @@ def yaml_paths(text):
 
 
 def verify():
-    replacement = re.search(r"^replace[ \t]+yass[ \t]*=>[ \t]*(\./[^\s]+)", read(ROOT / "go.mod"), re.M)
+    replacement = re.search(r"^replace[ \t]+github\.com/OpenYAS/yass[ \t]*=>[ \t]*(\./[^\s]+)", read(ROOT / "go.mod"), re.M)
     if replacement is None:
-        raise SystemExit("go.mod must point to the local YASS snapshot")
+        raise SystemExit("go.mod must replace github.com/OpenYAS/yass with an in-tree path")
     yass = (ROOT / replacement[1]).resolve()
     if not yass.is_relative_to(ROOT) or not (yass / "go.mod").is_file():
         raise SystemExit(f"YASS module from go.mod is missing inside the source tree: {yass}")
