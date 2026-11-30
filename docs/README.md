@@ -17,5 +17,5 @@
 ## Релиз
 
 - [OpenQuasar 1.0.0-rc.1](RELEASE_NOTES_RC1.md) и [история изменений](../CHANGELOG.md)
-- [Приёмка Station Lite 1](release/RELEASE_READINESS.md), [матрица проверок](release/TEST_MATRIX.md), [известные ограничения](release/KNOWN_ISSUES.md)
+- [Приёмка Station Lite 1](release/RELEASE_READINESS.md) и [известные ограничения](release/KNOWN_ISSUES.md)
 - [Упаковка](PACKAGING.md) и [соответствующие исходники](release/CORRESPONDING_SOURCE.md)

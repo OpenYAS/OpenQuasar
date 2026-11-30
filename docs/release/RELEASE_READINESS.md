@@ -1,6 +1,6 @@
-# Проверки выпуска OpenQuasar 1.0.0-rc.1
+# Приёмка OpenQuasar на Station Lite 1
 
-Аппаратная приёмка ниже относится к Station Lite 1 и клиенту `bf7a49e`. Публичный вариант без встроенной модели и с YASS как подмодулем проверен программно. См. [матрицу проверок](TEST_MATRIX.md) и [известные ограничения](KNOWN_ISSUES.md).
+Аппаратная приёмка ниже относится к Station Lite 1 и клиенту `bf7a49e`. Публичный RC1 собран из коммита a7ad89d и проверен программно. Результаты сборки и проверок доступны в [GitHub Actions](https://github.com/OpenYAS/OpenQuasar/actions/runs/46440818639).
 
 ## Финальная аппаратная приёмка Station Lite 1, 30 ноября 2026
 
@@ -22,22 +22,6 @@ Linux ARM64, SHA-256
 | Завершение и запуск клиента | **PASS**. Клиент остался в режиме Local Fast, настройки сохранились, соединение с сервером по LAN TLS восстановлено с установленным CA. |
 | Custom AI | **NOT TESTED** в этой аппаратной приёмке. |
 
-Исправленный клиент оставлен работающим из `/tmp` на стенде. Постоянный
-релиз `c0b2d01` и rollback `230d1aa` на месте. После перезапуска свободно
-9812 КиБ на `/data`. Постоянная установка новой копии требует отдельного
-места. Автозапуск системы оставлен как есть.
-
-Владелец согласовал OpenQuasar `1.0.0-rc.1` и отдельный YASS
-`0.3.0-alpha.1` с IPC `1.1`. Ключ Soloist заменён на Station Lite 1 с
-сохранением Connect-сессии. Публикация зависит от подтверждения отзыва
-исторических ключей. [Комплект и команды публикации](PUBLISH_RC1.md).
-
-- **Changelog и границы RC1**: [CHANGELOG.md](../../CHANGELOG.md) · [RELEASE_NOTES_RC1.md](../RELEASE_NOTES_RC1.md)
-- **Матрица проверок RC1**: [TEST_MATRIX.md](TEST_MATRIX.md)
-- **Совместимость моделей**: [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md) · [CURRENT_STATUS.md](../compatibility/CURRENT_STATUS.md)
-- **Известные ограничения**: [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
-- **Установка и откат**: [DEPLOYMENT.md](../DEPLOYMENT.md)
-- **Автономный голос (ASR/TTS)**: [AUTONOMOUS_VOICE.md](../voice/AUTONOMOUS_VOICE.md)
-- **Чеклист допуска**: [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
-
-Лицензионная готовность новых артефактов учитывается отдельно от аппаратной приёмки. См. [Corresponding Source и условия допуска](CORRESPONDING_SOURCE.md).
+- [Известные ограничения](KNOWN_ISSUES.md)
+- [Установка и откат](../DEPLOYMENT.md)
+- [Релиз RC1](https://github.com/OpenYAS/OpenQuasar/releases/tag/v1.0.0-rc.1)

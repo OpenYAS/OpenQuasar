@@ -18,7 +18,7 @@ OpenQuasar — сервер, клиент и веб-панель для умны
 [YASS](https://github.com/OpenYAS/yass) — самостоятельный аппаратный SDK. OpenQuasar использует его публичный Go API. Подмодуль `third_party/yass` закреплён на коммите релиза `v0.3.0-alpha.1`. Ревизия записана в `YASS_REVISION`.
 
 ```sh
-git clone --recurse-submodules <OpenQuasar URL>
+git clone --recurse-submodules https://github.com/OpenYAS/OpenQuasar.git
 ```
 
 В существующем клоне инициализируйте подмодуль:
