@@ -1,0 +1,24 @@
+# Конфигурация для docker-compose (см. docker-compose.yml).
+# Переопределяется переменными окружения OPENQUASAR_*.
+listen: "0.0.0.0:8080"          # внутри контейнера; наружу публикует compose (по умолчанию 127.0.0.1 хоста)
+database_path: "/data/openquasar.db"
+server_version: "1.0.0"
+
+heartbeat:
+  interval_sec: 30
+  timeout_sec: 90
+
+command:
+  default_timeout_sec: 10
+  max_dedup_entries: 16384
+
+auth:
+  # admin_key передается через переменную окружения OPENQUASAR_ADMIN_KEY
+  admin_key: ""
+  open_registration: true
+  devices: {}
+
+limits:
+  max_devices: 1024
+  max_ws_sessions: 256
+  max_body_bytes: 16384

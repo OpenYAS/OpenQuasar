@@ -1,0 +1,20 @@
+# Voice Profile: Original Alice (Yandex UniProxy cloud voice stack)
+mode: "native"
+server_url: ""
+device_id: "station-lite"
+
+cloud:
+  enabled: true
+  mode: "upstream"
+
+spotter:
+  enabled: true
+  keyword: "alisa"
+  sensitivity: "medium"
+
+voice:
+  enabled: true
+  provider: "alice"
+  asr_provider: "uniproxy"
+  tts_provider: "uniproxy"
+  # token / uid / url loaded from owner environment or quasar config

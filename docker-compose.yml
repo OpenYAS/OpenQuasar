@@ -1,0 +1,30 @@
+# docker-compose для OpenQuasar Server + mock-клиента.
+# 1) сгенерируйте admin key:  openssl rand -hex 24
+# 2) экспортируйте переменную:  export OPENQUASAR_ADMIN_KEY="<сгенерированный ключ>"
+services:
+  server:
+    build:
+      context: .
+      dockerfile: deployments/Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"   # публикуем только на хосте; убрать 127.0.0.1: для LAN
+    environment:
+      OPENQUASAR_LISTEN: "0.0.0.0:8080"
+      OPENQUASAR_ADMIN_KEY: ${OPENQUASAR_ADMIN_KEY:?OPENQUASAR_ADMIN_KEY environment variable is required}
+      OPENQUASAR_DATABASE_PATH: "/data/openquasar.db"
+    volumes:
+      - ./deployments/server.yaml:/data/config.yaml:ro
+      - server-data:/data
+    restart: unless-stopped
+
+  mock-client:
+    image: golang:1.26-alpine
+    depends_on: [server]
+    command: >
+      sh -c "sleep 3 &&
+             wget -qO- http://server:8080/api/v1/health || true &&
+             echo 'mock-клиент готов к работе'"
+    restart: "no"
+
+volumes:
+  server-data:

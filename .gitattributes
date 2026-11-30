@@ -1,0 +1,9 @@
+
+web/** text eol=lf
+server/internal/api/web/next/** text eol=lf
+server/internal/api/web/next/assets/*.js whitespace=-blank-at-eol
+deployments/*.sh text eol=lf
+tests/deploy/*.sh text eol=lf
+VERSION text eol=lf
+/LICENSE -text
+/LICENSES/** -text

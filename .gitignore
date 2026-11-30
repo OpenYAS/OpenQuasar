@@ -1,0 +1,71 @@
+# Binaries
+bin/
+build/
+dist/
+*.exe
+/openquasar-server
+/openquasar-client
+/openquasar-cli
+
+# Test artifacts
+*.test
+coverage.out
+tone16k.raw
+tone48k.raw
+
+# Local runtime state
+.zcode/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.lock
+/data/
+.tmp*
+.emu_test
+workspace/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Go
+vendor/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Исходные проприетарные материалы NEVER committed:
+# *.elf, maind, quasar_client, led_util, metrics_collector,
+# tcp_alsa_writer, keymaster_proxy_app, quasar.zip, quasar.cfg
+maind
+quasar_client
+led_util
+metrics_collector
+tcp_alsa_writer
+keymaster_proxy_app
+quasar_launcher2
+quasar.zip
+quasar.cfg
+*.gpr
+*.rep
+
+# Собранные артефакты и локальные данные аккаунта (audit-2026-11-11 §5.5)
+OpenQuasar*.zip
+speaker_account_storage.dat
+account_storage.dat
+*.local.yaml
+soloist
+soloist.exe
+soloist.run
+
+# Deployment local secrets and runtime files
+deployments/production-server.yaml
+deployments/*.pid
+deployments/*.err
+deployments/backup/*.db*
+
+# Local hardware diagnostic outputs
+station_lite_diag_*/

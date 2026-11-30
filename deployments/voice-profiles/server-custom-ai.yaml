@@ -1,0 +1,73 @@
+# Server Profile: Custom AI (Local Ollama / OpenAI-compatible AI Gateway + Whisper/Vosk ASR + Piper TTS)
+listen: "127.0.0.1:8080"
+database_path: "./data/openquasar.db"
+server_version: "1.0.0"
+
+heartbeat:
+  interval_sec: 30
+  timeout_sec: 90
+
+command:
+  default_timeout_sec: 10
+  max_dedup_entries: 16384
+
+auth:
+  admin_key: ""
+  open_registration: true
+  devices: {}
+
+ai:
+  enabled: true
+  default_profile: "local_ru"
+  providers:
+    local_ollama:
+      type: "ollama"
+      name: "Local Ollama"
+      base_url: "http://127.0.0.1:11434"
+      default_model: "qwen2.5:7b"
+      timeout_sec: 60
+      allow_private_ips: true
+      allowed_hosts: ["127.0.0.1"]
+      max_concurrent: 2
+  profiles:
+    local_ru:
+      name: "Пользовательский ассистент (Custom AI)"
+      provider: "local_ollama"
+      model: "qwen2.5:7b"
+      system_prompt: "Ты краткий голосовой ассистент OpenQuasar. Отвечай ясно, без markdown, в разговорной форме."
+      temperature: 0.6
+      max_tokens: 300
+      streaming: true
+      routing_mode: "custom_ai"
+      is_default: true
+  security:
+    allow_local_inference: true
+    allowed_local_hosts: ["127.0.0.1", "localhost"]
+    rate_limit_per_minute: 60
+
+asr:
+  enabled: true
+  backend: "vosk_local"
+  base_url: "http://127.0.0.1:18082"
+  model: "vosk-model-small-ru-0.22"
+  language: "ru"
+  allow_loopback: true
+  allowed_profiles: ["local_ru"]
+  allowed_devices: ["station-lite"]
+  default_profile: "local_ru"
+  timeout_sec: 10
+  max_duration_sec: 10
+  max_concurrent: 2
+
+tts:
+  enabled: true
+  base_url: "http://127.0.0.1:18083/v1"
+  model: "piper"
+  voice: "ru_RU-dmitri-medium"
+  speed: 1.0
+  allow_loopback: true
+  allowed_profiles: ["local_ru"]
+  allowed_devices: ["station-lite"]
+  default_profile: "local_ru"
+  timeout_sec: 20
+  max_concurrent: 2

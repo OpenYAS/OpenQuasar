@@ -1,0 +1,28 @@
+{
+  "_evidence": "EV-0019",
+  "interface": "Glagol WSS port 1961",
+  "broadcast": {
+    "state": {
+      "aliceState": "idle",
+      "playerState": {
+        "duration": 0,
+        "entity_id": "",
+        "extra": {},
+        "has_pause": false,
+        "has_play": false,
+        "has_prev": false,
+        "has_next": false,
+        "id": "",
+        "live_stream": false,
+        "player_type": "track",
+        "progress": 0,
+        "show_pause": false,
+        "subtitle": "",
+        "title": "",
+        "type": ""
+      },
+      "playing": false,
+      "volume": 0.72
+    }
+  }
+}

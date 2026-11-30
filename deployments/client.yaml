@@ -1,0 +1,16 @@
+# Local fixture. Put an owner-managed configuration in the selected release directory.
+server_url: ""
+device_id: "local-station"
+mode: "native"
+
+smart_home:
+  provider: none
+
+voice:
+  enabled: false
+
+spotter:
+  enabled: false
+
+cloud:
+  enabled: false

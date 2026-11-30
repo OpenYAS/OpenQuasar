@@ -1,0 +1,35 @@
+{
+  "_evidence": "EV-0025",
+  "endpoint": "https://quasar.yandex.net/get_sync_info",
+  "method": "GET",
+  "query_parameters": {
+    "device_id": "SYNTHETIC_DEVICE_ID",
+    "platform": "yandexmicro",
+    "revision": "default",
+    "version": "0.369.1.24.4711827654.20260928.297",
+    "locale": "ru_RU",
+    "wifi_model": "wlan0",
+    "uuid": "SYNTHETIC_UUID",
+    "fetch_next": "true"
+  },
+  "headers": {
+    "Authorization": "OAuth SYNTHETIC_TOKEN",
+    "X-Antirobot-Jws-Info": "SYNTHETIC_JWS",
+    "X-YaMegamindCookie": "SYNTHETIC_MEGAMIND",
+    "X-Quasar-Alice-App-Id": "aliced",
+    "X-YaQuasarClientFeature-SpeakerDriver": "true",
+    "Cookie": "yexp=SYNTHETIC_EXP"
+  },
+  "observed_behavior_without_auth": {
+    "status": 429,
+    "description": "Antirobot captcha or token required on live service"
+  },
+  "expected_schema": {
+    "status": "ok",
+    "config": {},
+    "group": {},
+    "prefetched_configs": {},
+    "subscription": {},
+    "alice_pro_subscription": {}
+  }
+}

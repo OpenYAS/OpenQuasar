@@ -1,0 +1,12 @@
+{
+  "_evidence": "EV-0021",
+  "endpoint": "http://scbh.yandex.net/generate_204",
+  "method": "GET",
+  "status": 204,
+  "status_text": "No content",
+  "headers": {
+    "Connection": "Close",
+    "Content-Length": "0"
+  },
+  "body": ""
+}

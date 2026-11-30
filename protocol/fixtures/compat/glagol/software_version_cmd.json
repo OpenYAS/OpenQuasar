@@ -1,0 +1,17 @@
+{
+  "_evidence": "EV-0019",
+  "interface": "Glagol WSS port 1961",
+  "request": {
+    "conversationToken": "SYNTHETIC_CONVERSATION_TOKEN",
+    "id": "cmd-soft-version-01",
+    "payload": {
+      "command": "softwareVersion"
+    },
+    "sentTime": 1793092954000
+  },
+  "response": {
+    "id": "cmd-soft-version-01",
+    "softwareVersion": "0.369.1.24.4711827654.20260928.297",
+    "status": "ok"
+  }
+}

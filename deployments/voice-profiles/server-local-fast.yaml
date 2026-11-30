@@ -1,0 +1,47 @@
+# Server Profile: Local Fast (Vosk Streaming ASR + Piper TTS; no LLM required for Local Intent)
+listen: "127.0.0.1:8080"
+database_path: "./data/openquasar.db"
+server_version: "1.0.0"
+
+heartbeat:
+  interval_sec: 30
+  timeout_sec: 90
+
+command:
+  default_timeout_sec: 10
+  max_dedup_entries: 16384
+
+auth:
+  admin_key: ""
+  open_registration: true
+  devices: {}
+
+ai:
+  enabled: false
+
+asr:
+  enabled: true
+  backend: "vosk_local"
+  base_url: "http://127.0.0.1:18082"
+  model: "vosk-model-small-ru-0.22"
+  language: "ru"
+  allow_loopback: true
+  allowed_profiles: ["local_ru"]
+  allowed_devices: ["station-lite"]
+  default_profile: "local_ru"
+  timeout_sec: 10
+  max_duration_sec: 10
+  max_concurrent: 2
+
+tts:
+  enabled: true
+  base_url: "http://127.0.0.1:18083/v1"
+  model: "piper"
+  voice: "ru_RU-dmitri-medium"
+  speed: 1.0
+  allow_loopback: true
+  allowed_profiles: ["local_ru"]
+  allowed_devices: ["station-lite"]
+  default_profile: "local_ru"
+  timeout_sec: 20
+  max_concurrent: 2

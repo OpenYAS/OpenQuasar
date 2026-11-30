@@ -1,0 +1,23 @@
+{
+  "_evidence": "EV-0017",
+  "port": 9899,
+  "service": "glagold",
+  "framing": "4-byte little-endian length prefix",
+  "total_frame_bytes": 21,
+  "payload_length": 17,
+  "payload_hex": "e20f0b420931302e302e322e3135e80f52",
+  "decoded_fields": {
+    "field_252": {
+      "tag": 252,
+      "wire_type": 2,
+      "name": "ip_address",
+      "value": "10.0.2.15"
+    },
+    "field_253": {
+      "tag": 253,
+      "wire_type": 0,
+      "name": "state_code",
+      "value": 82
+    }
+  }
+}

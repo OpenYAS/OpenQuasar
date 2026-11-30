@@ -1,0 +1,88 @@
+name: ci
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run verify:embed
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GOWORK: 'off'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+          cache: true
+
+      - name: Verify pinned YASS
+        run: make check-yass
+
+      - name: Gofmt Check
+        run: make fmt-check
+
+      - name: YASS unit tests and vet
+        working-directory: third_party/yass
+        run: |
+          go test ./... -count=1
+          go vet ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Unit & Integration Tests
+        run: go test ./... -count=1
+
+      - name: Packaging Safety (no user data in archives)
+        run: |
+          go test ./tools/package/... -count=1 -v
+          make package
+          make verify-archive ARCHIVE="OpenQuasar-v$(cat VERSION)-source.zip"
+
+      - name: Station installer and rollback (mock client)
+        run: |
+          go build -o /tmp/oq-station-fixture ./client/cmd/openquasar-client
+          sh tests/deploy/station-release-test.sh /tmp/oq-station-fixture
+
+      - name: E2E Scenario
+        run: go test ./tests/e2e/ -v -count=1
+
+      - name: Short Fuzz Testing
+        run: |
+          go test -fuzz=FuzzGlagolMessageDecode -fuzztime=5s ./compatibility/glagol
+          go test -fuzz=FuzzAsioFraming -fuzztime=5s ./compatibility/ipc/asio
+          go test -fuzz=FuzzQuasarMessageUnmarshal -fuzztime=5s ./compatibility/ipc/asio
+
+      - name: Verify documentation and compatibility matrix
+        run: |
+          python3 tools/verify_docs.py
+          go run ./tools/matrix_gen -check
+
+      - name: Check for Unmasked Secrets and Private Keys
+        run: make check-secrets
+
+      - name: Cross-compile All Targets
+        run: make cross

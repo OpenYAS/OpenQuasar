@@ -1,0 +1,16 @@
+# OpenQuasar Server Production Configuration Template
+# Copy this file to production-server.yaml and configure secrets locally or via environment variables.
+
+server_version: "1.0.0"
+listen: "0.0.0.0:8080"
+database_path: "./data/openquasar.db"
+
+auth:
+  # Set admin_key via OPENQUASAR_ADMIN_KEY environment variable or replace placeholder below
+  admin_key: "${OPENQUASAR_ADMIN_KEY}"
+  open_registration: false
+  devices:
+    station-lite: "${OPENQUASAR_STATION_LITE_TOKEN}"
+
+ai:
+  enabled: false

@@ -1,0 +1,25 @@
+# TASKS.md — актуальный план работ OpenQuasar
+
+Исторические задачи и закрытые фазы этапов 1–14 перенесены в [docs/archive/TASKS_HISTORY.md](docs/archive/TASKS_HISTORY.md).
+
+## Pre-release Cleanup & Release Preparation
+
+- [x] **Очистка исходников, UI и YASS (`9f3cef2`, `7c768e6`, `5385ab1`, `5b080da`)** — удаление мёртвого кода, унификация `StationStore`, удаление Legacy Web UI с `301` редиректом `/panel/legacy/*` → `/panel/`, очистка YASS SDK и его `docs/audit/`.
+- [x] **Организация репозитория и документации** — обновление `README.md`, `docs/README.md`, `ROADMAP.md`, `ADMIN_PANEL.md`, `DEVICE_SUPPORT.md`, создание `CHANGELOG.md`, разделение `research/` и `docs/archive/`, устранение дублирующих матриц.
+- [x] **Обновление упаковщика и публичных архивов (`tools/package`)** — включение `addons/` и `CHANGELOG.md`, исключение архивных/исследовательских каталогов из пользовательского source-архива по умолчанию, проверка отрицательными тестами.
+- [x] **Финальная подготовка релиза (Release Preparation)** — пройдены полные `go vet`/`Clang -race`/`tests/e2e`/fuzzing, автономный набор YASS, `svelte-check`/Vitest/`verify:embed`/Playwright/`browser.mjs`, `verify_docs.py`/`matrix_gen`/`CheckSecrets`, кросс-сборка 11 бинарников и офлайн (`GOPROXY=off`) прогон распакованных публичных архивов OpenQuasar (`741` файл) и YASS (`160` файлов). Физические стенды и удалённый GitHub Actions остаются вне песочницы.
+
+## 2026-11-29 (этап 16) — Platform Maturity and Hardware Expansion
+
+- [x] **Автономные голосовые профили и безопасность (`voice.provider=local`)** — 5 пар профилей в `deployments/voice-profiles/` (`Local Fast`, `Local Whisper CPU`, `Local Whisper GPU`, `Original Alice`, `Custom AI`), `Coordinator.AssistantPolicy()` и запрет cloud-egress (`SpeechKit`), эндпоинт `GET /api/v1/speech/health` (`CheckHealth`) и документация `docs/voice/AUTONOMOUS_VOICE.md`.
+- [x] **8-этапная телеметрия и расширенный бенчмарк Vosk** — `VoiceTurnMetrics` (`client/pkg/alice/voice_telemetry.go`), opt-in `--grammar-file`/`VOSK_GRAMMAR` в `vosk_http.py` (выключена по умолчанию), замер на 29 клипах / 107 словах и 10-клиповый live E2E прогон `TestLocalVoiceBenchmarkManifest` (`docs/voice/WINDOWS_LOCAL_VOICE.md`).
+- [x] **Multiroom `OQPM v2` (AES-256-GCM), виртуальные часы и групповое API** — opt-in шифрование `AES-256-GCM` с защитой от `OQPM v1` downgrade, `lifecycle_test.go`, opt-in `device.multiroom` (`CapMultiroom`) и `/api/v1/groups/{id}/multiroom{,/play,/pause,/stop}` (с честным `422 Unsupported` для `spotify`/`bluetooth_capture`), обновление `docs/architecture/MULTIROOM_PROTOTYPE.md`. Программная проверка пройдена; аппаратная приёмка на двух устройствах: `NOT VERIFIED (HW)`.
+- [x] **Аппаратное расширение и YASS** — минимальный драйвер `Station 2` (`yandexmidi`, `LayoutMics4Ref2Raw7Ch`, `89×1` `/dev/fb0`, `/dev/input/event0`, DT `compatible` priority), поля `mango` батареи (`HealthPercent`/`CycleCount`/`IsPD`/`PDProtocol`), паспорта `docs/hardware/{STATION_1,STATION_2,DUO_MAX,NATIVE_ALSA_AND_ANDROID}.md`, честный отказ `UNSUPPORTED` для `Station 1`/`Duo Max`. Аппаратный стенд для новых моделей не запускался (`NOT VERIFIED (HW)`).
+- [x] **Home Assistant, Web UI (`/panel/`) и статус-доки** — расширенные HA-сущности (`sensor.py`, `binary_sensor.py`, `media_player.py`), Svelte-интерфейс и embed UI (`svelte-check`, `vitest`, `verify:embed`), актуализация `PROGRESS.md`, `TASKS.md`, `CURRENT_STATUS.md`, `KNOWN_ISSUES.md`.
+
+## 2026-11-29 (этап 15) — Real Voice, Multiroom Integration and Hardware Development
+
+- [x] **Реальный Vosk Streaming ASR, Full-Duplex фикс и 30-клиповая матрица (`api.go`, `vosk_http.py`, `coordinator.go`, `local_commands.go`, `main.go`)**: реальные прогоны `vosk==0.3.45` (`vosk-model-small-ru-0.22`) и `Piper 1.8.0` в изолированном окружении, починка `EnableFullDuplex()`, ограничение concurrency/keep-alive, удаление сырых транскриптов из дефолтного лога, автопрогрев `asr.Warmup` и сравнительный бенчмарк против `whisper.cpp` CPU/CUDA. Живой микрофон на Station Lite 1: `NOT VERIFIED (HW)`.
+- [x] **Multiroom Stage 15 (`client/pkg/multiroom`, `client/internal/app/builder.go`)**: sub-MTU кадры `5 мс` (`1044 B <= 1232 B`), аутентификация `ClockSync`, защита переполнения `seq`, калибруемый `OutputDelay` (`0` по умолчанию), opt-in мост `AttachMediaPlayer`, программный тест `1 Master + 2 Slaves` с `Clang -race` и явная документация plaintext PCM (`NOT VERIFIED (HW)`).
+- [x] **BatteryStats Plumbing, YASS Race Fix & Primary RE Verification (`pkg/wire`, `client/hardware`, `client/pkg/native`, `server/internal/api`, `third_party/yass`)**: проброс `BatteryStats` до Wire/HA/Web UI, исправление гонки закрытия `playDirect` в `alsa.go`, проверка первичных дампов `mango`/`plum`/`orion`/`pickle`/`station-1`/`duo-max` и оценка `DirectPlaybackPath` vs `dmix`.
+- [x] **Svelte Web UI Telemetry & Station Lite 1 Bundle (`web/`, `server/internal/speech`, `server/internal/api`, `bin/stage15-station-lite-1/`)**: реальная телеметрия `RuntimeTelemetry` ASR/TTS, `streaming`/`partials`, провайдеры, `BatteryState` и `multiroom` в Svelte `/panel/`, пересборка embed и подготовка пакета развёртывания с `SHA256SUMS.txt`.

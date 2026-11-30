@@ -1,0 +1,177 @@
+# Конфигурация Quasar Server (пример).
+# Все ключи можно опускать — действуют значения по умолчанию.
+
+# Адрес. По умолчанию 127.0.0.1:8080 — только локальный доступ.
+# Для LAN укажите, например, 0.0.0.0:8080 — тогда admin_key ОБЯЗАТЕЛЕН,
+# а также нужен auth.devices или auth.open_registration.
+listen: "127.0.0.1:8080"
+
+server_version: "1.0.0"
+database_path: "openquasar.db"
+
+hello_timeout_sec: 10      # максимум на device.hello после апгрейда
+shutdown_grace_sec: 10
+event_history: 1000        # размер кольцевой истории в памяти
+
+heartbeat:
+  interval_sec: 30         # период device.heartbeat / пингов
+  timeout_sec: 90          # без сообщений дольше — сессия разрывается
+
+command:
+  default_timeout_sec: 10  # ожидание device.command_result
+  max_dedup_entries: 16384 # размер кэша идемпотентности request_id
+
+auth:
+  # Ключ администратора REST/observer. Пусто + loopback → эфемерный ключ в логе.
+  admin_key: "change-me-to-a-long-random-string"
+  # Разрешить саморегистрацию новых устройств по первому hello (dev-режим).
+  open_registration: false
+  # Предвыданные устройства: id → токен устройства.
+  devices:
+    test-speaker-001: "device-token-1"
+
+limits:
+  max_devices: 1024
+  max_ws_sessions: 256
+  max_body_bytes: 16384
+
+logging:
+  level: info
+
+# Настройки AI Gateway (необязательный компонент: при enabled: false сервер
+# работает как классический контроллер устройств, без ИИ).
+ai:
+  enabled: false
+  default_profile: "fast"
+
+  # Провайдеры инференса
+  providers:
+    # 1. Локальный Ollama на домашнем сервере / ПК
+    local_ollama:
+      type: "ollama"
+      name: "Local Home Ollama"
+      base_url: "http://127.0.0.1:11434"
+      default_model: "qwen2.5:7b"
+      timeout_sec: 60
+      max_concurrent: 2
+
+    # 2. Облачный OpenAI или совместимый сервис (DeepSeek, Groq, vLLM, LM Studio)
+    openai_cloud:
+      type: "openai"
+      name: "OpenAI Cloud"
+      base_url: "https://api.openai.com/v1"
+      # Поддерживается ${ENV_VAR} синтаксис для безопасной загрузки из окружения
+      api_key: "${OPENAI_API_KEY}"
+      default_model: "gpt-4o-mini"
+      timeout_sec: 45
+      max_concurrent: 10
+      allow_private_ips: false
+
+  # Профили ассистентов (идея DuoWave: разные модели под разные задачи)
+  profiles:
+    fast:
+      name: "Быстрый помощник"
+      description: "Короткие бытовые ответы, факты, погода"
+      provider: "openai_cloud"
+      model: "gpt-4o-mini"
+      system_prompt: "Ты краткий голосовой ассистент умной колонки OpenQuasar. Отвечай ясно, лаконично, в разговорном тоне без разметки markdown."
+      temperature: 0.7
+      max_tokens: 300
+      streaming: true
+      context_retention: 10
+      routing_mode: "hybrid"
+      is_default: true
+
+    reasoning:
+      name: "Аналитик / Решатель"
+      description: "Глубокие объяснения, анализ и сложные рассуждения"
+      provider: "openai_cloud"
+      model: "gpt-4o"
+      system_prompt: "Ты интеллектуальный ассистент для глубоких объяснений и анализа."
+      temperature: 0.3
+      max_tokens: 1500
+      streaming: true
+      context_retention: 20
+      routing_mode: "custom_ai"
+
+    local:
+      name: "Локальный домашний ИИ"
+      description: "Полностью приватный локальный инференс без интернета"
+      provider: "local_ollama"
+      model: "qwen2.5:7b"
+      system_prompt: "Ты приватный домашний ассистент, работающий на локальном сервере."
+      temperature: 0.7
+      max_tokens: 500
+      streaming: true
+      context_retention: 10
+      routing_mode: "custom_ai"
+
+    character_alice:
+      name: "Кастомная Алиса"
+      description: "Тёплый диалоговый стиль с индивидуальным характером"
+      provider: "openai_cloud"
+      model: "gpt-4o-mini"
+      system_prompt: "Ты дружелюбная, находчивая помощница. Отвечай с юмором и заботой."
+      temperature: 0.8
+      max_tokens: 400
+      streaming: true
+      context_retention: 12
+      routing_mode: "custom_ai"
+      voice:
+        speaker: "alena"
+        speed: 1.0
+        emotion: "good"
+
+  sessions:
+    default_ttl_sec: 1800  # 30 минут без активности -> очистка истории
+    default_retention: 10  # помнить последние 10 сообщений диалога
+
+  security:
+    allow_local_inference: true
+    allowed_local_hosts: ["127.0.0.1", "localhost"]
+    rate_limit_per_minute: 60
+
+  tracing:
+    capacity: 500          # хранить последние 500 диагностических трейсов в памяти
+
+# Optional OpenAI-compatible text-to-speech. Disabled by default.
+# tts:
+#   enabled: true
+#   base_url: "https://tts.example.invalid/v1"
+#   api_key_env: "OPENQUASAR_TTS_API_KEY"
+#   model: "tts-1"
+#   voice: "alloy"
+#   allowed_profiles: ["fast"]
+#   allowed_devices: ["test-speaker-001"]
+#   timeout_sec: 30
+#   max_concurrent: 2
+#   allow_loopback: false
+# Optional ASR. Device PCM is sent as WAV only to this configured provider.
+# asr:
+#   enabled: true
+#   base_url: https://api.openai.com/v1
+#   api_key_env: OPENQUASAR_ASR_API_KEY
+#   model: whisper-1
+#   language: ru
+#   allowed_devices: [fixture-device]
+#   allowed_profiles: [fixture-profile]
+#   default_profile: fixture-profile
+#   timeout_sec: 10
+#   max_duration_sec: 10
+#   max_concurrent: 2
+
+# Optional server-mediated voice control through Home Assistant.
+# smarthome:
+#   enabled: true
+#   provider: homeassistant
+#   base_url: "https://ha.example.invalid"
+#   token: ""                         # Set in the protected server config
+#   allow_private_ips: false          # Opt in for a LAN or loopback HA instance
+#   allowed_domains: [light, switch]
+#   allowed_entities: [light.kitchen, switch.kitchen_lamp]
+#   aliases: { "свет на кухне": light.kitchen }
+#   device_requests_per_minute: 12     # Shared across listing and voice for each device
+#   device_permissions:
+#     kitchen-speaker:
+#       entities: [light.kitchen]
+#       actions: [turn_on, turn_off]

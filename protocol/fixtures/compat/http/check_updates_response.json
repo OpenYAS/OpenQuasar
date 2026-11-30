@@ -1,0 +1,30 @@
+{
+  "_evidence": "EV-0023",
+  "endpoint": "https://quasar.yandex.net/check_updates",
+  "method": "GET",
+  "query_parameters": {
+    "device_id": "SYNTHETIC_DEVICE_ID",
+    "platform": "yandexmicro",
+    "version": "0.369.1.24.4711827654.20260928.297",
+    "revision": "default",
+    "locale": "ru_RU",
+    "wifi_model": "wlan0",
+    "force_auto_update": "true",
+    "redirects": "true"
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'none'"
+  },
+  "body_no_update": {
+    "hasUpdate": false
+  },
+  "body_with_update_observed": {
+    "hasUpdate": true,
+    "version": "0.369.1.50.4794655315.20261021.297",
+    "downloadUrl": "https://quasar.s3.yandex.net/yandexmicro/ota/user/SYNTHETIC_UUID/0.369.1.50.4794655315.20261021.297.zip",
+    "critical": 1
+  }
+}

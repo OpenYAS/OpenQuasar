@@ -1,0 +1,37 @@
+# Конфигурация Quasar Client (пример).
+
+server_url: "ws://127.0.0.1:8080/api/v1/ws"
+# settings_wire_write: true # opt-in, requires WSS or a literal loopback IP
+device_id: "test-speaker-001"
+token: "device-token-1"
+mode: mock # mock | native
+# timers_path: "/tmp/openquasar/timers.json" # optional, parent directory must exist
+# lite_volume_state_path: "/tmp/openquasar/last_vendor_volume" # optional on Station Lite
+
+device:
+  name: "Test Speaker"
+  model: "openquasar-reference"
+  platform: "linux"
+  firmware: "1.0.0"
+
+heartbeat_interval_sec: 30
+hello_timeout_sec: 10
+
+reconnect:
+  min_backoff_sec: 1
+  max_backoff_sec: 60
+  multiplier: 2
+  stable_after_sec: 30 # стабильное соединение сбрасывает backoff
+
+mock:
+  initial_volume: 35
+  chaos: false           # периодически рвать соединение (тест реконнекта)
+  chaos_min_sec: 20
+  chaos_max_sec: 60
+  periodic_event_sec: 0  # >0 → слать button.press каждые N секунд
+
+capabilities:
+  audio.playback: true
+  audio.volume: true
+  led.rgb: false
+  device.state: true

@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to OpenQuasar",
+        "data": {
+          "url": "Server URL",
+          "token": "OpenQuasar admin token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to read the OpenQuasar Home Assistant endpoint.",
+      "invalid_auth": "The server rejected the OpenQuasar admin token."
+    },
+    "abort": {
+      "already_configured": "This server is already configured."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_evidence": "EV-0016",
+  "interface": "Glagol WSS port 1961",
+  "request": {
+    "conversationToken": "",
+    "id": "live-probe-001",
+    "payload": {
+      "command": "softwareVersion"
+    },
+    "sentTime": 1793092954063
+  },
+  "observed_close_code": 4000,
+  "observed_close_reason": "Invalid token"
+}

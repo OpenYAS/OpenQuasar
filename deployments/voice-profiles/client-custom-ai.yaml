@@ -1,0 +1,30 @@
+# Voice Profile: Custom AI (OpenQuasar AI Gateway LLM + configurable local/server ASR & TTS)
+mode: "native"
+server_url: ""
+device_id: "station-lite"
+# token: "<device-token>"
+
+cloud:
+  enabled: false
+  mode: "local"
+
+speechkit:
+  enabled: false
+
+smart_home:
+  provider: "none"
+
+spotter:
+  enabled: true
+  keyword: "alisa"
+  sensitivity: "medium"
+  model_path: ""
+
+voice:
+  enabled: true
+  provider: "openquasar"
+  asr_provider: "openquasar-server"
+  asr_url: "http://127.0.0.1:8080/api/v1/asr/recognize"
+  asr_profile: "local_ru"
+  ai_url: "http://127.0.0.1:8080"
+  tts_provider: "openquasar-server"
