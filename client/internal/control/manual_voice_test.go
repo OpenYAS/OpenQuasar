@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/OpenYAS/yass/pkg/hal"
 	"github.com/gorilla/websocket"
 	"openquasar/client/adapters"
 	"openquasar/client/internal/control"
 	"openquasar/client/pkg/alice"
 	"openquasar/compatibility/uniproxy"
-	"github.com/OpenYAS/yass/pkg/hal"
 )
 
 type manualVoiceCapture struct {

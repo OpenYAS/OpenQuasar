@@ -17,6 +17,10 @@ func main() {
 			return err
 		}
 		if entry.IsDir() {
+			// YASS is an independently versioned SDK checked separately in CI.
+			if path == filepath.Join("third_party", "yass") {
+				return filepath.SkipDir
+			}
 			switch entry.Name() {
 			case ".git", "bin", "dist", "node_modules":
 				return filepath.SkipDir

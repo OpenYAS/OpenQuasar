@@ -16,6 +16,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/OpenYAS/yass"
+	"github.com/OpenYAS/yass/pkg/hal"
 	"openquasar/client/adapters"
 	"openquasar/client/hardware"
 	"openquasar/client/pkg/alarms"
@@ -25,8 +27,6 @@ import (
 	"openquasar/client/pkg/spotter"
 	"openquasar/client/pkg/yandexmusic"
 	"openquasar/compatibility/uniproxy"
-	"github.com/OpenYAS/yass"
-	"github.com/OpenYAS/yass/pkg/hal"
 )
 
 // Embedded safe Russian speech fixtures (16-bit mono WAVs)

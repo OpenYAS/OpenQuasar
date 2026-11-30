@@ -13,12 +13,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/OpenYAS/yass"
+	"github.com/OpenYAS/yass/pkg/hal"
 	"github.com/hajimehoshi/go-mp3"
 	"openquasar/client/pkg/identity"
 	"openquasar/client/pkg/media"
 	"openquasar/compatibility/uniproxy"
-	"github.com/OpenYAS/yass"
-	"github.com/OpenYAS/yass/pkg/hal"
 )
 
 //go:embed skolko_vremeni.mp3

@@ -10,13 +10,13 @@ import (
 	"os"
 	"time"
 
+	"github.com/OpenYAS/yass"
+	"github.com/OpenYAS/yass/pkg/hal"
 	"github.com/hajimehoshi/go-mp3"
 	"openquasar/client/hardware"
 	"openquasar/client/pkg/identity"
 	"openquasar/client/pkg/media"
 	"openquasar/client/pkg/yandexmusic"
-	"github.com/OpenYAS/yass"
-	"github.com/OpenYAS/yass/pkg/hal"
 )
 
 func main() {

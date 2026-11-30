@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"openquasar/sdk/plugin"
 	"github.com/OpenYAS/yass/pkg/hal"
+	"openquasar/sdk/plugin"
 )
 
 func TestLocalPlaylistAndQueueResumeAfterRestart(t *testing.T) {

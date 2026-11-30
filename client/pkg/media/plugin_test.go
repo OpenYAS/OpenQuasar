@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"openquasar/sdk/plugin"
 	"github.com/OpenYAS/yass/pkg/hal"
+	"openquasar/sdk/plugin"
 )
 
 func minimalWAVHeader(sampleRate, channels int) []byte {

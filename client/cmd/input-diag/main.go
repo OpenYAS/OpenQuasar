@@ -11,13 +11,13 @@ import (
 	"time"
 	"unsafe"
 
+	"github.com/OpenYAS/yass"
+	"github.com/OpenYAS/yass/pkg/hal"
 	"openquasar/client/internal/control"
 	"openquasar/client/pkg/alarms"
 	"openquasar/client/pkg/alice"
 	"openquasar/client/pkg/media"
 	"openquasar/client/pkg/spotter"
-	"github.com/OpenYAS/yass"
-	"github.com/OpenYAS/yass/pkg/hal"
 )
 
 // Linux input ioctl definitions

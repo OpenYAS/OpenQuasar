@@ -12,6 +12,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/OpenYAS/yass/pkg/capability"
+	"github.com/OpenYAS/yass/pkg/hal"
 	"openquasar/client/adapters"
 	"openquasar/client/hardware"
 	"openquasar/client/internal/control"
@@ -41,8 +43,6 @@ import (
 	"openquasar/compatibility/uniproxy"
 	"openquasar/sdk/ipc"
 	"openquasar/sdk/plugin"
-	"github.com/OpenYAS/yass/pkg/capability"
-	"github.com/OpenYAS/yass/pkg/hal"
 )
 
 // Build собирает клиентский Runtime, инициализирует подсистемы и связывает их между собой.

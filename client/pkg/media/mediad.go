@@ -17,8 +17,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/hajimehoshi/go-mp3"
 	"github.com/OpenYAS/yass/pkg/hal"
+	"github.com/hajimehoshi/go-mp3"
 
 	"openquasar/client/adapters"
 	"openquasar/client/pkg/yandexmusic"

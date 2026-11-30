@@ -14,6 +14,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/OpenYAS/yass/pkg/audio"
+	"github.com/OpenYAS/yass/pkg/hal"
 	"openquasar/client/hardware"
 	"openquasar/client/pkg/alice"
 	"openquasar/client/pkg/identity"
@@ -21,8 +23,6 @@ import (
 	"openquasar/client/pkg/spotter"
 	"openquasar/client/pkg/yandexmusic"
 	"openquasar/compatibility/uniproxy"
-	"github.com/OpenYAS/yass/pkg/audio"
-	"github.com/OpenYAS/yass/pkg/hal"
 )
 
 const litePlaybackStatus = "/proc/asound/card0/pcm0p/sub0/status"

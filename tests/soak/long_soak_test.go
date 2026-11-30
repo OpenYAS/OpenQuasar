@@ -28,9 +28,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gorilla/websocket"
 	"github.com/OpenYAS/yass/pkg/hal"
 	"github.com/OpenYAS/yass/pkg/input"
+	"github.com/gorilla/websocket"
 
 	"openquasar/client/pkg/bluetooth"
 	"openquasar/client/pkg/clientconf"
