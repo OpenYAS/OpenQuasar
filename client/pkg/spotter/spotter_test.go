@@ -275,6 +275,11 @@ func TestEngineSetKeywordResetsState(t *testing.T) {
 	cfg := DefaultConfig()
 	cfg.Enabled = true
 	cfg.Keyword = "alisa"
+	// Public builds have no embedded model. Use synthetic weights to exercise DSP state.
+	cfg.ModelPath = filepath.Join(t.TempDir(), "synthetic.oqmw")
+	if err := os.WriteFile(cfg.ModelPath, testmodel.Bytes(), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	engine := NewEngine(cfg, nil, nil)
 	if engine.Running() {
 		t.Fatal("new engine should not report Running before Start")
